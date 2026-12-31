@@ -126,7 +126,7 @@ export function LayeredHero({
               Send 1 Listing Free →
             </button>
             <a href="#work" className="btn btn-outline">
-              Watch 10 Live Cuts
+              Watch 3 Flagship Cuts
             </a>
           </div>
           <div
