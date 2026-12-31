@@ -19,64 +19,47 @@ export interface ReelItem {
 
 export const REELS: ReelItem[] = [
   {
-    id: 'flagship-golf-cart-lsv',
+    id: 'fun-boat-weekend',
+    niche: 'boats',
+    nicheLabel: 'Boats',
+    dealer: 'Harborline Marine',
+    title: '24ft Surf & Wake Sport Boat — $399/mo',
+    hookStyle: 'Weekend Plans',
+    packCut: '$75/reel pack cut',
+    duration: '10s',
+    durationLabel: '0:10',
+    videoSrc: '/reels/fun-boat-weekend.mp4',
+    posterSrc: '/reels/posters/fun-boat-weekend.jpg',
+    sentSummary: 'Daylight sunset wake boat photo + listing details',
+    deliveredSummary: 'Warm golden-hour color grade, friendly sticker badges, cream $399/mo price card, upbeat summer groove, 9:16 + 4:5 exports',
+    editorNotes:
+      'Designed to feel like a real lakeside weekend invite — warm sunset flare, relaxed bouncy pacing, zero stiff corporate clutter, and a big inviting Book a Water Test button.',
+  },
+  {
+    id: 'fun-golf-cart-coastal',
     niche: 'golf-carts',
-    nicheLabel: 'Golf Carts',
     dealer: 'Coastal Cart Co.',
-    title: 'Custom 6-Seater Lifted LSV — $199/MO',
-    hookStyle: 'Street-Legal Hook',
+    nicheLabel: 'Golf Carts',
+    title: 'Custom Lifted 6-Seater LSV — $199/mo',
+    hookStyle: 'Street Legal',
     packCut: '$75/reel pack cut',
-    duration: '12s',
-    durationLabel: '0:12',
-    videoSrc: '/reels/flagship-golf-cart-lsv.mp4',
-    posterSrc: '/reels/posters/flagship-golf-cart-lsv.jpg',
-    sentSummary: '2 daylight showroom & coastal shots + build sheet',
-    deliveredSummary: 'Macro LED & leather cuts, rolling $199/MO counter, 60fps grade, custom stereo beat, 9:16 + 4:5 exports',
+    duration: '10s',
+    durationLabel: '0:10',
+    videoSrc: '/reels/fun-golf-cart-coastal.mp4',
+    posterSrc: '/reels/posters/fun-golf-cart-coastal.jpg',
+    sentSummary: '2 coastal & driveway golf cart photos + financing info',
+    deliveredSummary: 'Sunny coastal color grade, leather seat close-up, rounded $199/mo perk card, upbeat summer soundtrack, 9:16 + 4:5 exports',
     editorNotes:
-      'Pairs the matte-charcoal driveway build with the palm-lined coastal reveal, moving from tight headlight and quilted-seat macro pans straight into a rolling $199/MO financing card and tap-to-claim CTA.',
-  },
-  {
-    id: 'flagship-utv-desert',
-    niche: 'powersports',
-    nicheLabel: 'Powersports',
-    dealer: 'Ridge Line Moto',
-    title: 'Sport Turbo Desert Side-by-Side — $3,500 Off',
-    hookStyle: 'Clearance Blast',
-    packCut: '$60/reel drop cut',
-    duration: '12s',
-    durationLabel: '0:12',
-    videoSrc: '/reels/flagship-utv-desert.mp4',
-    posterSrc: '/reels/posters/flagship-utv-desert.jpg',
-    sentSummary: '1 desert dune hero shot + aged-unit rebate memo',
-    deliveredSummary: 'Suspension & dust-plume macro cuts, dark Obsidian $3,500 Off slate, 60fps grade, bass-driven sound mix, 9:16 + 4:5 exports',
-    editorNotes:
-      'Built to clear floorplan units fast: punch-in suspension cuts, a bright editorial flash card with beat-reactive bars, and a rolling $3,500 Off factory rebate lockup tuned for thumb-stopping Meta Reels retention.',
-  },
-  {
-    id: 'flagship-utv-trail',
-    niche: 'powersports',
-    nicheLabel: 'Powersports',
-    dealer: 'Canyon Powersports',
-    title: 'Trail-Ready 4WD Sport UTV — $249/MO',
-    hookStyle: '0% APR Financing',
-    packCut: '$75/reel pack cut',
-    duration: '12s',
-    durationLabel: '0:12',
-    videoSrc: '/reels/flagship-utv-trail.mp4',
-    posterSrc: '/reels/posters/flagship-utv-trail.jpg',
-    sentSummary: '1 alpine forest trail shot + 0% financing sheet',
-    deliveredSummary: 'LED front & knobby-tire macro cuts, frosted $249/MO card, 60fps color polish, stereo beat mix, 9:16 + 4:5 exports',
-    editorNotes:
-      'Balances deep pine-forest contrast against warm sunbeams, pairing italic editorial display type with macro LED and traction cuts that funnel trail riders straight into booking a lot test ride.',
+      'Blends palm-lined street cruising with close-up quilted cognac seating and a clean cream $199/mo offer card built to get neighborhood buyers texting the showroom.',
   },
 ];
 
-export type ReelFilterKey = 'all' | 'golf-carts' | 'powersports';
+export type ReelFilterKey = 'all' | 'boats' | 'golf-carts';
 
 export const REEL_FILTERS: Array<{ key: ReelFilterKey; label: string }> = [
-  { key: 'all', label: 'All 3 Flagship Cuts' },
-  { key: 'golf-carts', label: 'Golf Carts (1)' },
-  { key: 'powersports', label: 'Powersports (2)' },
+  { key: 'all', label: 'All Live Reels (2)' },
+  { key: 'boats', label: 'Boat Reel (1)' },
+  { key: 'golf-carts', label: 'Golf Cart Reel (1)' },
 ];
 
 export function getReelById(id: string | null | undefined): ReelItem | undefined {

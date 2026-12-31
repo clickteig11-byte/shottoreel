@@ -31,7 +31,7 @@ export interface NicheConfig {
 }
 
 export const DEFAULT_HERO_LEAD =
-  'Send 6 raw lot photos. Our editors cut scroll-stopping 9:16 video ads starting at $60/reel — delivered in 48 hours with zero monthly contracts.';
+  'Send 6 lot photos. We cut fun, scroll-stopping Reels starting at $60/reel — delivered in 48 hours with zero monthly contracts.';
 
 export const NICHES: Record<NicheKey, NicheConfig> = {
   'golf-carts': {
@@ -186,33 +186,23 @@ export interface HeroCardConfig {
 export const HERO_CARDS: HeroCardConfig[] = [
   {
     position: 'left',
-    reelId: 'flagship-utv-desert',
-    niche: 'powersports',
-    label: 'POWERSPORTS',
-    price: '$3,500 OFF',
-    unit: 'Sport Turbo Desert UTV',
+    reelId: 'fun-boat-weekend',
+    niche: 'boats',
+    label: 'BOATS',
+    price: '$399/mo',
+    unit: '24ft Surf & Wake Boat',
     scrubPct: 62,
-    ariaLabel: 'Watch Ridge Line Moto Sport Turbo Desert UTV reel with sound',
-  },
-  {
-    position: 'center',
-    reelId: 'flagship-golf-cart-lsv',
-    niche: 'golf-carts',
-    label: 'GOLF CARTS',
-    price: '$199/MO',
-    unit: 'Custom 6-Seater Lifted LSV',
-    scrubPct: 48,
-    ariaLabel: 'Watch Coastal Cart Co. Custom 6-Seater Lifted LSV reel with sound',
+    ariaLabel: 'Watch Harborline Marine 24ft Surf & Wake Boat reel with sound',
   },
   {
     position: 'right',
-    reelId: 'flagship-utv-trail',
-    niche: 'powersports',
-    label: 'TRAIL UTV',
-    price: '$249/MO',
-    unit: 'Trail-Ready 4WD Sport UTV',
-    scrubPct: 78,
-    ariaLabel: 'Watch Canyon Powersports Trail-Ready 4WD Sport UTV reel with sound',
+    reelId: 'fun-golf-cart-coastal',
+    niche: 'golf-carts',
+    label: 'GOLF CARTS',
+    price: '$199/mo',
+    unit: 'Custom 6-Seater Lifted LSV',
+    scrubPct: 48,
+    ariaLabel: 'Watch Coastal Cart Co. Custom 6-Seater Lifted LSV reel with sound',
   },
 ];
 

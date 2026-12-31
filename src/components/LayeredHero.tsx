@@ -50,10 +50,10 @@ export function LayeredHero({
           <span className="mono-display word-into">INTO</span>
         </div>
 
-        <div className="hero-frames-layer">
-          <div className="spec-chip chip-1">01 / 9:16 REELS</div>
-          <div className="spec-chip chip-2">48HR TURNAROUND</div>
-          <div className="spec-chip chip-3">SOUND + COLOR</div>
+        <div className="hero-frames-layer hero-frames-layer-duo">
+          <div className="spec-chip spec-chip-fun chip-fun-left">☀️ Boat Reels</div>
+          <div className="spec-chip spec-chip-fun chip-fun-right">🌴 Golf Carts</div>
+          <div className="spec-chip spec-chip-sun chip-fun-bottom">48hr Delivery · From $60</div>
 
           {HERO_CARDS.map((card) => {
             const nicheData = NICHES[card.niche];
@@ -61,7 +61,7 @@ export function LayeredHero({
             return (
               <div
                 key={card.position}
-                className={`hero-reel-card card-${card.position}`}
+                className={`hero-reel-card hero-reel-duo card-duo-${card.position}`}
                 role="button"
                 tabIndex={0}
                 aria-label={card.ariaLabel}
@@ -96,7 +96,7 @@ export function LayeredHero({
                   )}
                   <div className="hero-reel-sound-hint" aria-hidden="true">
                     <span className="play-triangle" />
-                    <span>WATCH WITH SOUND</span>
+                    <span>Watch with Sound</span>
                   </div>
                 </div>
               </div>
@@ -126,7 +126,7 @@ export function LayeredHero({
               Send 1 Listing Free →
             </button>
             <a href="#work" className="btn btn-outline">
-              Watch 3 Flagship Cuts
+              Watch Live Reels
             </a>
           </div>
           <div

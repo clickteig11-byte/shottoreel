@@ -38,7 +38,7 @@ export function App() {
   );
   const [reelFilter, setReelFilter] = useState<ReelFilterKey>(
     initial.fromUrl &&
-      (initial.key === 'golf-carts' || initial.key === 'powersports')
+      (initial.key === 'boats' || initial.key === 'golf-carts')
       ? initial.key
       : 'all'
   );
@@ -68,9 +68,7 @@ export function App() {
   ) => {
     setActiveNiche(key);
     setHasSelectedRoute(true);
-    setReelFilter(
-      key === 'golf-carts' || key === 'powersports' ? key : 'all'
-    );
+    setReelFilter(key === 'boats' || key === 'golf-carts' ? key : 'all');
 
     const url = new URL(window.location.href);
     url.searchParams.set('niche', key);
