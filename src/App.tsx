@@ -68,7 +68,7 @@ export function App() {
   ) => {
     setActiveNiche(key);
     setHasSelectedRoute(true);
-    setReelFilter(key === 'boats' || key === 'golf-carts' ? key : 'all');
+    setReelFilter(key);
 
     const url = new URL(window.location.href);
     url.searchParams.set('niche', key);

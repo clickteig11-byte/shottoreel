@@ -121,12 +121,12 @@ export function ReelShowcase({
           <div>
             <p className="section-eyebrow">01 / Reel Screening Room</p>
             <h2 className="section-title">
-              Warm, fun Reels built from <em>real lot photos.</em>
+              Real moving footage. <em>Cut like a commercial.</em>
             </h2>
             <p className="section-lead">
-              Made for boat and golf cart buyers scrolling on the couch — hover to
-              preview motion, or click either reel to watch with upbeat summer
-              sound.
+              Five finished 9:16 dealer Reels across boats, golf carts, UTVs,
+              camper vans, and tractors — hover to preview motion, or click any
+              reel to watch with sound.
             </p>
           </div>
         </div>
@@ -153,7 +153,7 @@ export function ReelShowcase({
           })}
         </div>
 
-        <div className="reel-grid reel-grid-duo">
+        <div className="reel-grid">
           {filteredReels.map((reel) => (
             <ReelCard
               key={reel.id}

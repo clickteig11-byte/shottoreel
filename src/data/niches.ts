@@ -186,7 +186,7 @@ export interface HeroCardConfig {
 export const HERO_CARDS: HeroCardConfig[] = [
   {
     position: 'left',
-    reelId: 'fun-boat-weekend',
+    reelId: 'flow-boat',
     niche: 'boats',
     label: 'BOATS',
     price: '$399/mo',
@@ -196,7 +196,7 @@ export const HERO_CARDS: HeroCardConfig[] = [
   },
   {
     position: 'right',
-    reelId: 'fun-golf-cart-coastal',
+    reelId: 'flow-golf-cart',
     niche: 'golf-carts',
     label: 'GOLF CARTS',
     price: '$199/mo',
