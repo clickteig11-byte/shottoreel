@@ -251,9 +251,10 @@ export function AdminConsole() {
   };
 
   const rawPhotos = orderFiles.filter((f) => f.kind === 'raw_photo');
-  const final916 = orderFiles.findLast((f) => f.kind === 'final_9x16');
-  const final45 = orderFiles.findLast((f) => f.kind === 'final_4x5');
-  const poster = orderFiles.findLast((f) => f.kind === 'poster');
+  const reversedFiles = [...orderFiles].reverse();
+  const final916 = reversedFiles.find((f) => f.kind === 'final_9x16');
+  const final45 = reversedFiles.find((f) => f.kind === 'final_4x5');
+  const poster = reversedFiles.find((f) => f.kind === 'poster');
 
   return (
     <div className="portal-shell">
