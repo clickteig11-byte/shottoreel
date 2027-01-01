@@ -97,7 +97,7 @@ export function AdStudio({
       <div className="container">
         <p className="section-eyebrow">02 / Raw Lot Photo → Finished Cut</p>
         <h2 className="section-title">
-          Preview how our editors turn <em>one lot photo</em> into a live reel.
+          See one lot photo turn into a finished reel.
         </h2>
         <p className="section-lead">
           Switch dealership verticals below, toggle between the raw iPhone shot

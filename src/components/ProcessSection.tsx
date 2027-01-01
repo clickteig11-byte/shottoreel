@@ -49,7 +49,7 @@ export function ProcessSection() {
       <div className="container">
         <p className="section-eyebrow">03 / Studio Craft &amp; Process</p>
         <h2 className="section-title">
-          From camera roll to <em>ad-ready reels</em> in 48 hours.
+          Camera roll to ad-ready reels in 48 hours.
         </h2>
         <p className="section-lead">
           No filming crews, no week-long agency handoffs, and no monthly

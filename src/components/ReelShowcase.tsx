@@ -121,7 +121,7 @@ export function ReelShowcase({
           <div>
             <p className="section-eyebrow">01 / Reel Screening Room</p>
             <h2 className="section-title">
-              Real moving footage. <em>Cut like a commercial.</em>
+              Real moving footage. Cut to sell.
             </h2>
             <p className="section-lead">
               Five finished 9:16 dealer Reels across boats, golf carts, UTVs,

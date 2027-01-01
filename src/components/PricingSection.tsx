@@ -10,7 +10,7 @@ export function PricingSection({ onOpenModal }: PricingSectionProps) {
       <div className="container">
         <p className="section-eyebrow">04 / Per-Reel Pricing</p>
         <h2 className="section-title">
-          Zero monthly retainers. Pay <em>per finished reel.</em>
+          No retainers. Pay per finished reel.
         </h2>
         <p className="section-lead">
           Order a single cut when a marquee unit rolls off the truck, or stock

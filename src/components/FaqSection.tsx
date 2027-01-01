@@ -15,7 +15,7 @@ export function FaqSection() {
       <div className="container">
         <p className="section-eyebrow">05 / Questions</p>
         <h2 className="section-title">
-          Everything dealers ask <em>before sending lot photos.</em>
+          Common questions before you send photos.
         </h2>
         <div className="faq-list">
           {FAQ_ITEMS.map((item) => {

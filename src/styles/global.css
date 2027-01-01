@@ -10,7 +10,6 @@
   --cobalt-dark: #1448DC;
   --cobalt-soft: #EBF1FF;
   --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
-  --font-serif: 'Instrument Serif', Georgia, serif;
   --font-body: 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
   --shadow-card: 0 28px 60px rgba(11, 17, 32, 0.14), 0 8px 18px rgba(11, 17, 32, 0.08);
@@ -676,14 +675,6 @@ h2.section-title {
   letter-spacing: -0.035em;
   margin: 0 0 14px;
   max-width: 780px;
-}
-
-h2.section-title em {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-style: italic;
-  font-size: 1.12em;
-  letter-spacing: -0.01em;
 }
 
 .section-lead {
