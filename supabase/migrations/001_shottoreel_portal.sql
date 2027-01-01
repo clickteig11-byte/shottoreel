@@ -111,12 +111,15 @@ create index if not exists revisions_org_id_idx on public.revisions (org_id);
 create or replace function public.set_updated_at()
 returns trigger
 language plpgsql
+set search_path = ''
 as $$
 begin
   new.updated_at = now();
   return new;
 end;
 $$;
+
+revoke execute on function public.set_updated_at() from public, anon, authenticated;
 
 drop trigger if exists orders_set_updated_at on public.orders;
 create trigger orders_set_updated_at
@@ -206,6 +209,8 @@ drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created
   after insert on auth.users
   for each row execute function public.handle_new_user();
+
+revoke execute on function public.handle_new_user() from public, anon, authenticated;
 
 -- ---------------------------------------------------------------------------
 -- 5. Enable Row Level Security on every exposed table
