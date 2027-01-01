@@ -1,4 +1,5 @@
 import { Fragment } from 'react';
+import { Link } from 'react-router-dom';
 import {
   DEFAULT_HERO_LEAD,
   HERO_CARDS,
@@ -8,6 +9,8 @@ import {
 } from '../data/niches';
 import { getReelById } from '../data/reels';
 import type { OrderPackageId } from '../data/pricing';
+import { useAuth } from '../lib/auth';
+import { ADMIN_PATH } from '../lib/supabase';
 
 interface LayeredHeroProps {
   activeNiche: NicheKey;
@@ -22,8 +25,9 @@ export function LayeredHero({
   hasSelectedRoute,
   onSelectNiche,
   onOpenReel,
-  onOpenModal,
 }: LayeredHeroProps) {
+  const { user, isAdmin } = useAuth();
+  const portalHref = isAdmin ? ADMIN_PATH : '/portal';
   const current = NICHES[activeNiche];
   const heroLead = hasSelectedRoute ? current.heroLead : DEFAULT_HERO_LEAD;
 
@@ -106,13 +110,12 @@ export function LayeredHero({
           <p className="hero-layered-lead">{heroLead}</p>
 
           <div className="hero-cta-row">
-            <button
-              type="button"
+            <Link
+              to={user ? portalHref : '/login?mode=signup'}
               className="btn btn-cobalt"
-              onClick={() => onOpenModal('free-sample')}
             >
-              Send 1 Listing Free →
-            </button>
+              {user ? 'Open Client Portal →' : 'Create Free Account →'}
+            </Link>
             <a href="#work" className="btn btn-outline">
               Watch Live Reels
             </a>

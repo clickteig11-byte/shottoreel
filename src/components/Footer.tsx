@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { BrandMark } from './BrandMark';
 
 export function Footer() {
@@ -13,6 +14,7 @@ export function Footer() {
           <a href="#process">Process</a>
           <a href="#pricing">Pricing</a>
           <a href="#faq">FAQ</a>
+          <Link to="/login">Sign In / Sign Up</Link>
         </nav>
         <div className="footer-meta">
           ShotToReel.com · Boutique Vertical Ad Studio · Hand-Cut for

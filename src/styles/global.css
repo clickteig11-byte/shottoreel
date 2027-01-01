@@ -113,8 +113,32 @@ nav.primary-nav a {
   transition: color 0.15s ease;
 }
 
-nav.primary-nav a:hover {
+nav.primary-nav a:hover,
+nav.primary-nav .nav-link-btn:hover {
   color: var(--ink);
+}
+
+nav.primary-nav .nav-link-btn {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.header-cta {
+  white-space: nowrap;
 }
 
 .btn {

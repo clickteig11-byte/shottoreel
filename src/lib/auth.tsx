@@ -18,6 +18,7 @@ interface AuthContextValue {
   profile: Profile | null;
   organization: Organization | null;
   isAdmin: boolean;
+  profileError: string | null;
   refreshProfile: () => Promise<void>;
   signOut: () => Promise<void>;
 }
@@ -25,30 +26,60 @@ interface AuthContextValue {
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [loading, setLoading] = useState(isSupabaseConfigured);
+  const [sessionReady, setSessionReady] = useState(!isSupabaseConfigured);
+  const [profileLoading, setProfileLoading] = useState(false);
   const [session, setSession] = useState<Session | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [organization, setOrganization] = useState<Organization | null>(null);
+  const [profileError, setProfileError] = useState<string | null>(null);
 
   const loadProfile = useCallback(async (userId: string) => {
     if (!supabase) return;
-    const { data: prof } = await supabase
-      .from('profiles')
-      .select('id, email, full_name, org_id, role, created_at')
-      .eq('id', userId)
-      .single();
+    setProfileLoading(true);
+    setProfileError(null);
+    try {
+      const fetchOnce = () =>
+        supabase!
+          .from('profiles')
+          .select('id, email, full_name, org_id, role, created_at')
+          .eq('id', userId)
+          .maybeSingle();
 
-    if (prof) {
-      setProfile(prof as Profile);
-      const { data: org } = await supabase
-        .from('organizations')
-        .select('id, name, niche, created_at')
-        .eq('id', prof.org_id)
-        .single();
-      setOrganization((org as Organization) ?? null);
-    } else {
+      let { data: prof, error: profErr } = await fetchOnce();
+
+      // Brief retry in case a brand-new signup trigger row is still committing
+      if (!prof && !profErr) {
+        await new Promise((r) => setTimeout(r, 350));
+        ({ data: prof, error: profErr } = await fetchOnce());
+      }
+
+      if (profErr) {
+        setProfileError(profErr.message);
+        setProfile(null);
+        setOrganization(null);
+        return;
+      }
+
+      if (prof) {
+        setProfile(prof as Profile);
+        const { data: org } = await supabase
+          .from('organizations')
+          .select('id, name, niche, created_at')
+          .eq('id', prof.org_id)
+          .maybeSingle();
+        setOrganization((org as Organization) ?? null);
+      } else {
+        setProfile(null);
+        setOrganization(null);
+      }
+    } catch (err) {
+      setProfileError(
+        err instanceof Error ? err.message : 'Unable to load account profile.'
+      );
       setProfile(null);
       setOrganization(null);
+    } finally {
+      setProfileLoading(false);
     }
   }, []);
 
@@ -58,32 +89,37 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, [session?.user?.id, loadProfile]);
 
+  // Keep auth subscription strictly synchronous — never await Supabase queries
+  // inside onAuthStateChange (avoids supabase-js auth lock deadlocks).
   useEffect(() => {
     if (!supabase) {
-      setLoading(false);
+      setSessionReady(true);
       return;
     }
 
     let active = true;
-    supabase.auth.getSession().then(async ({ data }) => {
-      if (!active) return;
-      setSession(data.session);
-      if (data.session?.user?.id) {
-        await loadProfile(data.session.user.id);
-      }
-      if (active) setLoading(false);
-    });
+    supabase.auth
+      .getSession()
+      .then(({ data }) => {
+        if (!active) return;
+        setSession(data.session ?? null);
+        setSessionReady(true);
+      })
+      .catch(() => {
+        if (!active) return;
+        setSession(null);
+        setSessionReady(true);
+      });
 
     const { data: listener } = supabase.auth.onAuthStateChange(
-      async (_event, nextSession) => {
-        setSession(nextSession);
-        if (nextSession?.user?.id) {
-          await loadProfile(nextSession.user.id);
-        } else {
+      (_event, nextSession) => {
+        setSession(nextSession ?? null);
+        if (!nextSession) {
           setProfile(null);
           setOrganization(null);
+          setProfileError(null);
         }
-        setLoading(false);
+        setSessionReady(true);
       }
     );
 
@@ -91,7 +127,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       active = false;
       listener.subscription.unsubscribe();
     };
-  }, [loadProfile]);
+  }, []);
+
+  // Load profile whenever the signed-in user id changes
+  useEffect(() => {
+    if (!sessionReady) return;
+    if (!session?.user?.id) {
+      setProfile(null);
+      setOrganization(null);
+      setProfileError(null);
+      setProfileLoading(false);
+      return;
+    }
+    loadProfile(session.user.id);
+  }, [sessionReady, session?.user?.id, loadProfile]);
 
   const signOut = useCallback(async () => {
     if (supabase) {
@@ -100,7 +149,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setSession(null);
     setProfile(null);
     setOrganization(null);
+    setProfileError(null);
   }, []);
+
+  const loading = !sessionReady || (Boolean(session?.user) && profileLoading);
 
   return (
     <AuthContext.Provider
@@ -112,6 +164,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         profile,
         organization,
         isAdmin: profile?.role === 'admin',
+        profileError,
         refreshProfile,
         signOut,
       }}
