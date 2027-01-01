@@ -23,7 +23,7 @@
   position: relative;
   z-index: 1;
   margin: 0 0 28px;
-  font-family: var(--font-display, 'Plus Jakarta Sans', sans-serif);
+  font-family: var(--font-display, 'Rubik', sans-serif);
   font-weight: 800;
   letter-spacing: -0.045em;
   line-height: 0.85;
