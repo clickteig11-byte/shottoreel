@@ -28,7 +28,7 @@ export function LayeredHero({
   const heroLead = hasSelectedRoute ? current.heroLead : DEFAULT_HERO_LEAD;
 
   return (
-    <section className="hero" aria-label="ShotToReel hero">
+    <section className="hero hero-clean" aria-label="ShotToReel hero">
       <div className="hero-guides" aria-hidden="true">
         <span />
         <span />
@@ -36,21 +36,62 @@ export function LayeredHero({
         <span />
       </div>
 
-      <div className="hero-stage">
-        <h1 className="sr-only">
-          Raw photos into reels. Hand-cut vertical video ads from your dealership lot photos.
-        </h1>
+      <div className="hero-clean-grid">
+        <div className="hero-clean-copy">
+          <h1 className="hero-clean-title">
+            <span className="hct-line">RAW</span>
+            <span className="hct-line hct-outline">PHOTOS</span>
+            <span className="hct-line">
+              INTO <span className="hct-cobalt">REELS.</span>
+            </span>
+          </h1>
 
-        <div className="type-row-top" aria-hidden="true">
-          <span className="mono-display word-raw">RAW</span>
-          <span className="mono-display word-photos">PHOTOS</span>
+          {hasSelectedRoute && (
+            <div className="active-route-banner">
+              shottoreel.com{current.route} · {current.tabLabel}
+            </div>
+          )}
+
+          <p className="hero-clean-lead">{heroLead}</p>
+
+          <div className="hero-cta-row">
+            <button
+              type="button"
+              className="btn btn-cobalt"
+              onClick={() => onOpenModal('free-sample')}
+            >
+              Send 1 Listing Free →
+            </button>
+            <a href="#work" className="btn btn-outline">
+              Watch Live Reels
+            </a>
+          </div>
+
+          <div
+            className="hero-niche-strip"
+            role="group"
+            aria-label="Filter by dealership vertical"
+          >
+            {HERO_CHIP_ORDER.map((key, idx) => (
+              <Fragment key={key}>
+                {idx > 0 && (
+                  <span className="niche-star" aria-hidden="true">
+                    /
+                  </span>
+                )}
+                <button
+                  type="button"
+                  className={`niche-chip-btn${hasSelectedRoute && activeNiche === key ? ' active' : ''}`}
+                  onClick={() => onSelectNiche(key, 'work')}
+                >
+                  {NICHES[key].chipLabel}
+                </button>
+              </Fragment>
+            ))}
+          </div>
         </div>
 
-        <div className="type-row-mid" aria-hidden="true">
-          <span className="mono-display word-into">INTO</span>
-        </div>
-
-        <div className="hero-frames-layer hero-frames-layer-duo">
+        <div className="hero-clean-media">
           {HERO_CARDS.map((card) => {
             const nicheData = NICHES[card.niche];
             const reel = getReelById(card.reelId);
@@ -98,55 +139,6 @@ export function LayeredHero({
               </div>
             );
           })}
-        </div>
-
-        <div className="type-row-bottom" aria-hidden="true">
-          <span className="mono-display word-reels">
-            REELS<span className="dot-cobalt">.</span>
-          </span>
-        </div>
-
-        <div className="hero-foreground-copy">
-          {hasSelectedRoute && (
-            <div className="active-route-banner">
-              shottoreel.com{current.route} · {current.tabLabel}
-            </div>
-          )}
-          <p className="hero-lead">{heroLead}</p>
-          <div className="hero-cta-row">
-            <button
-              type="button"
-              className="btn btn-cobalt"
-              onClick={() => onOpenModal('free-sample')}
-            >
-              Send 1 Listing Free →
-            </button>
-            <a href="#work" className="btn btn-outline">
-              Watch Live Reels
-            </a>
-          </div>
-          <div
-            className="hero-niche-strip"
-            role="group"
-            aria-label="Filter by dealership vertical"
-          >
-            {HERO_CHIP_ORDER.map((key, idx) => (
-              <Fragment key={key}>
-                {idx > 0 && (
-                  <span className="niche-star" aria-hidden="true">
-                    /
-                  </span>
-                )}
-                <button
-                  type="button"
-                  className={`niche-chip-btn${hasSelectedRoute && activeNiche === key ? ' active' : ''}`}
-                  onClick={() => onSelectNiche(key, 'work')}
-                >
-                  {NICHES[key].chipLabel}
-                </button>
-              </Fragment>
-            ))}
-          </div>
         </div>
       </div>
     </section>

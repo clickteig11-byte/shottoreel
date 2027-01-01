@@ -4,7 +4,6 @@ import { LayeredHero } from './components/LayeredHero';
 import { StatsBar } from './components/StatsBar';
 import { ReelShowcase } from './components/ReelShowcase';
 import { ReelLightbox } from './components/ReelLightbox';
-import { AdStudio } from './components/AdStudio';
 import { ProcessSection } from './components/ProcessSection';
 import { PricingSection } from './components/PricingSection';
 import { RoiCalculator } from './components/RoiCalculator';
@@ -118,11 +117,6 @@ export function App() {
             }
           }}
           onSelectReel={(id) => setActiveReelId(id)}
-        />
-        <AdStudio
-          activeNiche={activeNiche}
-          onSelectNiche={handleSelectNiche}
-          onOpenModal={(pkg) => openOrderModal(pkg ?? 'free-sample')}
         />
         <ProcessSection />
         <PricingSection onOpenModal={(pkg) => openOrderModal(pkg)} />
