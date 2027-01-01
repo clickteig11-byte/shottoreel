@@ -1,9 +1,11 @@
+import { BrandMark } from './BrandMark';
+
 export function Footer() {
   return (
     <footer className="site-footer">
       <div className="container footer-inner">
         <div className="footer-brand">
-          <span className="brand-mark" aria-hidden="true" />
+          <BrandMark size={24} />
           SHOTTOREEL
         </div>
         <nav className="footer-nav" aria-label="Footer navigation">

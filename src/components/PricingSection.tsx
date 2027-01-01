@@ -8,7 +8,7 @@ export function PricingSection({ onOpenModal }: PricingSectionProps) {
   return (
     <section className="band band-mist" id="pricing">
       <div className="container">
-        <p className="section-eyebrow">04 / Per-Reel Pricing</p>
+        <p className="section-eyebrow">03 / Per-Reel Pricing</p>
         <h2 className="section-title">
           No retainers. Pay per finished reel.
         </h2>

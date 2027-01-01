@@ -47,7 +47,7 @@ export function ProcessSection() {
   return (
     <section className="band" id="process">
       <div className="container">
-        <p className="section-eyebrow">03 / Studio Craft &amp; Process</p>
+        <p className="section-eyebrow">02 / Studio Craft &amp; Process</p>
         <h2 className="section-title">
           Camera roll to ad-ready reels in 48 hours.
         </h2>

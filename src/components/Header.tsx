@@ -1,4 +1,5 @@
 import type { OrderPackageId } from '../data/pricing';
+import { BrandMark } from './BrandMark';
 
 interface HeaderProps {
   onOpenModal: (pkg?: OrderPackageId) => void;
@@ -9,7 +10,7 @@ export function Header({ onOpenModal }: HeaderProps) {
     <header className="site-header">
       <div className="container header-inner">
         <a href="#top" className="brand">
-          <span className="brand-mark" aria-hidden="true" />
+          <BrandMark size={28} />
           SHOTTOREEL
         </a>
         <nav className="primary-nav" aria-label="Primary navigation">
