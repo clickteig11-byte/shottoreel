@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Route, Routes } from 'react-router-dom';
 import { Header } from './components/Header';
 import { LayeredHero } from './components/LayeredHero';
 import { StatsBar } from './components/StatsBar';
@@ -13,6 +14,11 @@ import { RemakeModal } from './components/RemakeModal';
 import { isNicheKey, type NicheKey } from './data/niches';
 import type { OrderPackageId } from './data/pricing';
 import type { ReelFilterKey, ReelItem } from './data/reels';
+import { ADMIN_PATH } from './lib/supabase';
+import { LoginPage } from './pages/LoginPage';
+import { ClientPortal } from './pages/ClientPortal';
+import { AdminConsole } from './pages/AdminConsole';
+import { NotFoundPage } from './pages/NotFoundPage';
 
 function readInitialNicheFromUrl(): { key: NicheKey; fromUrl: boolean } {
   const params = new URLSearchParams(window.location.search);
@@ -29,17 +35,14 @@ function readInitialNicheFromUrl(): { key: NicheKey; fromUrl: boolean } {
   return { key: 'golf-carts', fromUrl: false };
 }
 
-export function App() {
+function MarketingSite() {
   const initial = readInitialNicheFromUrl();
   const [activeNiche, setActiveNiche] = useState<NicheKey>(initial.key);
   const [hasSelectedRoute, setHasSelectedRoute] = useState<boolean>(
     initial.fromUrl
   );
   const [reelFilter, setReelFilter] = useState<ReelFilterKey>(
-    initial.fromUrl &&
-      (initial.key === 'boats' || initial.key === 'golf-carts')
-      ? initial.key
-      : 'all'
+    initial.fromUrl ? initial.key : 'all'
   );
   const [activeReelId, setActiveReelId] = useState<string | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
@@ -139,6 +142,24 @@ export function App() {
         onClose={() => setModalOpen(false)}
       />
     </>
+  );
+}
+
+export function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<MarketingSite />} />
+      <Route path="/boats" element={<MarketingSite />} />
+      <Route path="/golf-carts" element={<MarketingSite />} />
+      <Route path="/powersports" element={<MarketingSite />} />
+      <Route path="/rvs" element={<MarketingSite />} />
+      <Route path="/tractors" element={<MarketingSite />} />
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/portal" element={<ClientPortal />} />
+      {/* Private studio admin route — unlinked publicly & protected by Postgres RLS */}
+      <Route path={ADMIN_PATH} element={<AdminConsole />} />
+      <Route path="*" element={<NotFoundPage />} />
+    </Routes>
   );
 }
 

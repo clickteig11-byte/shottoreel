@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import type { OrderPackageId } from '../data/pricing';
 import { BrandMark } from './BrandMark';
 
@@ -17,6 +18,7 @@ export function Header({ onOpenModal }: HeaderProps) {
           <a href="#work">Reels</a>
           <a href="#process">Process</a>
           <a href="#pricing">Pricing</a>
+          <Link to="/login">Client Login</Link>
         </nav>
         <button
           type="button"
