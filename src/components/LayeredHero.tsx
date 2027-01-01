@@ -51,10 +51,6 @@ export function LayeredHero({
         </div>
 
         <div className="hero-frames-layer hero-frames-layer-duo">
-          <div className="spec-chip spec-chip-fun chip-fun-left">☀️ Boat Reels</div>
-          <div className="spec-chip spec-chip-fun chip-fun-right">🌴 Golf Carts</div>
-          <div className="spec-chip spec-chip-sun chip-fun-bottom">48hr Delivery · From $60</div>
-
           {HERO_CARDS.map((card) => {
             const nicheData = NICHES[card.niche];
             const reel = getReelById(card.reelId);
@@ -138,7 +134,7 @@ export function LayeredHero({
               <Fragment key={key}>
                 {idx > 0 && (
                   <span className="niche-star" aria-hidden="true">
-                    ✦
+                    /
                   </span>
                 )}
                 <button
