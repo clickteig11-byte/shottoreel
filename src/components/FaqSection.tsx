@@ -13,7 +13,7 @@ export function FaqSection() {
   return (
     <section className="band band-mist" id="faq">
       <div className="container">
-        <p className="section-eyebrow">05 / Questions</p>
+        <p className="section-eyebrow">06 / Questions</p>
         <h2 className="section-title">
           Common questions before you send photos.
         </h2>

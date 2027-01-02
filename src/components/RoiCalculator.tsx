@@ -49,7 +49,7 @@ export function RoiCalculator({ onOpenModal }: RoiCalculatorProps) {
   return (
     <section className="band" id="roi">
       <div className="container">
-        <p className="section-eyebrow">04 / Per-Reel Volume &amp; ROI Calculator</p>
+        <p className="section-eyebrow">05 / Per-Reel Volume &amp; ROI Calculator</p>
         <h2 className="section-title">
           Your exact rate, and how fast one unit pays it back.
         </h2>

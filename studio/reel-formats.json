@@ -1,0 +1,124 @@
+{
+  "version": "2.0.0",
+  "rules": {
+    "fps": 30,
+    "durationSeconds": 9,
+    "ratios": ["9:16", "4:5"],
+    "palette": {
+      "canvas": "#F8FAFC",
+      "white": "#FFFFFF",
+      "ink": "#0B1120",
+      "cobalt": "#1D5BFF",
+      "amber": "#F59E0B"
+    },
+    "fonts": {
+      "display": "Rubik",
+      "body": "DM Sans",
+      "mono": "JetBrains Mono"
+    },
+    "filmGrainPct": 6,
+    "ambientRoomToneDb": -24,
+    "safeZone9x16": {
+      "topPx": 220,
+      "bottomPx": 340,
+      "rightPx": 120,
+      "leftPx": 64
+    },
+    "bannedPhrases": [
+      "start here",
+      "ready now",
+      "save big",
+      "elevate your",
+      "game changer",
+      "unleash",
+      "built different",
+      "next level",
+      "epic",
+      "only 1 left"
+    ]
+  },
+  "formats": [
+    {
+      "id": "pov-caption",
+      "name": "Deadpan POV Caption",
+      "tagline": "Native social joke first, unit reveal second, payment punchline last.",
+      "beats": [
+        { "range": "0.0-2.2s", "role": "Hook", "visual": "Full-bleed raw action + crisp white native caption box" },
+        { "range": "2.2-6.0s", "role": "Proof", "visual": "Two rapid macro detail cuts with speed ramp" },
+        { "range": "6.0-9.0s", "role": "Payoff", "visual": "Clean bottom payment strip + simple action prompt" }
+      ],
+      "foley": ["notification-pop", "ambient-location-bed", "subtle-whoosh", "clean-bass-drop"]
+    },
+    {
+      "id": "paper-spec",
+      "name": "Tactile Spec Sheet",
+      "tagline": "Tilted drafted spec card with mono ticks, paper slap foley, and cobalt stamp.",
+      "beats": [
+        { "range": "0.0-2.0s", "role": "Hook", "visual": "Camera shutter freeze + tilted off-white spec tag slaps onto unit" },
+        { "range": "2.0-5.8s", "role": "Proof", "visual": "3 quick cuts checking off real specs on the beat" },
+        { "range": "5.8-9.0s", "role": "Payoff", "visual": "Cobalt stamp lands with payment/APR term" }
+      ],
+      "foley": ["camera-shutter", "paper-slap", "marker-tick", "stamp-thud"]
+    },
+    {
+      "id": "receipt-drop",
+      "name": "Thermal Receipt Drop",
+      "tagline": "Playful line-item breakdown that turns dry financing into a punchline.",
+      "beats": [
+        { "range": "0.0-2.2s", "role": "Hook", "visual": "Close-up detail shot + printer zip opens receipt strip" },
+        { "range": "2.2-6.2s", "role": "Proof", "visual": "Humorous real-world line items print on beat over moving unit" },
+        { "range": "6.2-9.0s", "role": "Payoff", "visual": "TOTAL line prints bold payment + tear-off CTA" }
+      ],
+      "foley": ["thermal-printer-zip", "soft-click-per-line", "paper-tear", "register-chime"]
+    },
+    {
+      "id": "beat-match",
+      "name": "Beat Match-Cut",
+      "tagline": "High-energy 3-chapter rhythm cutting wide action to tactile close-ups.",
+      "beats": [
+        { "range": "0.0-1.8s", "role": "Hook", "visual": "Motion start on beat 1 with 01 chapter marker" },
+        { "range": "1.8-6.0s", "role": "Proof", "visual": "1.2s whip/match cuts across engine, cabin, tire/wake with 02 marker" },
+        { "range": "6.0-9.0s", "role": "Payoff", "visual": "Hold frame with clean 03 payment + cobalt border flash" }
+      ],
+      "foley": ["sub-hit", "whip-whoosh", "natural-engine-or-wake", "shutter-lock"]
+    },
+    {
+      "id": "honest-talk",
+      "name": "Straight-Talk Honesty",
+      "tagline": "Calls out the real buyer excuse out loud, then makes it impossible to ignore.",
+      "beats": [
+        { "range": "0.0-2.4s", "role": "Hook", "visual": "Deadpan headline card calling out the objection" },
+        { "range": "2.4-6.2s", "role": "Proof", "visual": "Counter-proof cuts showing why the unit actually wins" },
+        { "range": "6.2-9.0s", "role": "Payoff", "visual": "Plain-spoken rebate or monthly payment + CTA" }
+      ],
+      "foley": ["tape-stop", "real-ambient-lift", "button-click", "clean-chord-resolve"]
+    }
+  ],
+  "hooksByVertical": {
+    "boats": [
+      { "format": "pov-caption", "line": "POV: You told your spouse you were just looking at boat slips.", "payoff": "$399/mo · Book a water test" },
+      { "format": "receipt-drop", "line": "Cost of a rental boat every summer vs. owning the wake.", "payoff": "$399/mo · Trailer included" },
+      { "format": "honest-talk", "line": "Your buddy with the 1998 pontoon is going to hate this.", "payoff": "24ft surf setup · Ready Friday" }
+    ],
+    "golf-carts": [
+      { "format": "pov-caption", "line": "The mailbox run does not need quilted leather. Do it anyway.", "payoff": "$199/mo · Street-legal 6-seater" },
+      { "format": "receipt-drop", "line": "Neighborhood status update: officially unreasonable.", "payoff": "$199/mo · Lithium included" },
+      { "format": "paper-spec", "line": "Built for grocery runs, beach drops, and making your HOA ask questions.", "payoff": "In stock · No 12-week wait" }
+    ],
+    "powersports": [
+      { "format": "beat-match", "line": "Weekend forecast: 100% chance of dust in your teeth.", "payoff": "$3,500 OFF · Ends Sunday" },
+      { "format": "honest-talk", "line": "No, you do not need 4WD lock for Costco. You need it for Saturday.", "payoff": "800 EFI · $3,500 rebate" },
+      { "format": "paper-spec", "line": "Fresh off the trailer. Still clean. Won't stay that way.", "payoff": "Floorplan clearance pricing" }
+    ],
+    "rvs": [
+      { "format": "pov-caption", "line": "Cheaper than a beach house and your neighbors cannot knock.", "payoff": "$899/mo · AWD off-grid build" },
+      { "format": "honest-talk", "line": "Skip the 3-minute shaky lot walkaround. Here is the whole van in 9 seconds.", "payoff": "Sleeps 4 · Tour it today" },
+      { "format": "receipt-drop", "line": "Hotel bill canceled. Alarm clock deleted. Kitchen included.", "payoff": "$899/mo · Solar + lithium" }
+    ],
+    "tractors": [
+      { "format": "honest-talk", "line": "Does more work before 9am than your brother-in-law all summer.", "payoff": "$319/mo · 0% APR 84 mos" },
+      { "format": "paper-spec", "line": "Loader. Box blade. Zero excuses left for that back five acres.", "payoff": "One trailer · One payment" },
+      { "format": "receipt-drop", "line": "Weekend chores: down from two days to one coffee.", "payoff": "$319/mo bundle deal" }
+    ]
+  }
+}

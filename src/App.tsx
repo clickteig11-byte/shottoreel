@@ -5,6 +5,7 @@ import { LayeredHero } from './components/LayeredHero';
 import { StatsBar } from './components/StatsBar';
 import { ReelShowcase } from './components/ReelShowcase';
 import { ReelLightbox } from './components/ReelLightbox';
+import { FormatLab } from './components/FormatLab';
 import { ProcessSection } from './components/ProcessSection';
 import { PricingSection } from './components/PricingSection';
 import { RoiCalculator } from './components/RoiCalculator';
@@ -120,6 +121,13 @@ function MarketingSite() {
             }
           }}
           onSelectReel={(id) => setActiveReelId(id)}
+        />
+        <FormatLab
+          activeNiche={activeNiche}
+          onChangeNiche={(niche) => setActiveNiche(niche)}
+          onRequestStyle={(pkg, referenceTitle) =>
+            openOrderModal(pkg, { niche: activeNiche, referenceTitle })
+          }
         />
         <ProcessSection />
         <PricingSection onOpenModal={(pkg) => openOrderModal(pkg)} />

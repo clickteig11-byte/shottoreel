@@ -21,6 +21,7 @@ export function Header({ onOpenModal }: HeaderProps) {
         </a>
         <nav className="primary-nav" aria-label="Primary navigation">
           <a href="#work">Reels</a>
+          <a href="#formats">Styles</a>
           <a href="#process">Process</a>
           <a href="#pricing">Pricing</a>
           <button

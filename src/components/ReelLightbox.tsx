@@ -332,12 +332,16 @@ export function ReelLightbox({
 
           <div className="lightbox-breakdown">
             <div className="breakdown-row">
-              <span className="breakdown-label">SENT TO STUDIO</span>
-              <span className="breakdown-val">{reel.sentSummary}</span>
+              <span className="breakdown-label">3-BEAT RHYTHM</span>
+              <span className="breakdown-val">{reel.beatBreakdown}</span>
             </div>
             <div className="breakdown-row">
-              <span className="breakdown-label">DELIVERED IN 48HRS</span>
-              <span className="breakdown-val">{reel.deliveredSummary}</span>
+              <span className="breakdown-label">SOUND &amp; FOLEY</span>
+              <span className="breakdown-val">{reel.soundCue}</span>
+            </div>
+            <div className="breakdown-row">
+              <span className="breakdown-label">SENT TO STUDIO</span>
+              <span className="breakdown-val">{reel.sentSummary}</span>
             </div>
             <div className="breakdown-row">
               <span className="breakdown-label">AD SPECS</span>

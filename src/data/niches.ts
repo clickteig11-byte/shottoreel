@@ -49,7 +49,7 @@ export const NICHES: Record<NicheKey, NicheConfig> = {
     offer: '$199/MO',
     model: '2027 Matte-Black 6-Seater LSV',
     hookKicker: 'IN STOCK TODAY',
-    hookHeadline: 'Lifted. Lithium. Street-Legal.',
+    hookHeadline: 'The mailbox run does not need quilted leather. Do it anyway.',
     hookSub: 'Ready for weekend driveway delivery — zero build wait.',
     bullets: 'LITHIUM BATTERY · QUILTED TAN SEATS · LED KIT',
     ctaBadge: 'STREET-LEGAL BUILD',

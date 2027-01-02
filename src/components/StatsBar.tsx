@@ -1,8 +1,8 @@
 const STATS = [
-  { title: 'FROM $60 / REEL', sub: 'Pay per reel, zero retainers' },
-  { title: '48HR TURNAROUND', sub: 'Cut & graded by senior editors' },
-  { title: '9:16 + 4:5 CUTS', sub: 'Reels, Stories & Facebook Feed' },
-  { title: 'ZERO CAMERA CREW', sub: 'Built from iPhone lot photos' },
+  { title: 'FROM $60 / REEL', sub: 'Pay per cut, zero retainers' },
+  { title: '5 EDIT STYLES', sub: 'No copy-pasted feed look' },
+  { title: 'REAL SOUND & FOLEY', sub: 'Beats, shutters & engine beds' },
+  { title: '48HR TURNAROUND', sub: 'Built from iPhone lot shots' },
 ];
 
 export function StatsBar() {

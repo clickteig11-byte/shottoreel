@@ -39,6 +39,12 @@ export const FAQ_ITEMS: FaqItemData[] = [
     num: '06',
     question: 'Do you manage our ad account, or send ready-to-launch video files?',
     answer:
-      'We stay laser-focused on scroll-stopping vertical creative. Every order delivers crisp 1080×1920 (9:16 Reels & Stories) and bonus 1080×1350 (4:5 Feed) MP4 files plus suggested ad copy so your internal team or ad buyer can launch in minutes.',
+      'We stay laser-focused on vertical creative people actually finish watching. Every order delivers crisp 1080×1920 (9:16 Reels & Stories) and bonus 1080×1350 (4:5 Feed) MP4 files plus suggested ad copy so your internal team or ad buyer can launch in minutes.',
+  },
+  {
+    num: '07',
+    question: 'Will all our reels end up looking like the same template?',
+    answer:
+      'No. We rotate five distinct formats — deadpan POV captions, tilted spec sheets, thermal receipt drops, beat-matched cuts, and straight-talk rebate cards — so your feed never feels copy-pasted.',
   },
 ];
